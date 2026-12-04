@@ -213,8 +213,8 @@
         }
 
         .splash-logo img {
-            width: 100%;
-            height: 100%;
+            width: 90%;
+            height: 90%;
             object-fit: contain;
             display: block;
         }
@@ -225,7 +225,7 @@
             letter-spacing: -0.04em;
             line-height: 1.1;
             margin-bottom: 0.75rem;
-            background: linear-gradient(135deg, #FFFFFF, #E0D5F5, var(--purple-secondary));
+            background: linear-gradient(135deg, #bea2f1, var(--purple-secondary));
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -503,11 +503,11 @@
         .hero-bg-image {
             position: absolute;
             inset: 0;
-            background-image: url('background.jpg'); /* Replace with your image */
+            background-image: url('hero.png'); /* Replace with your image */
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            filter: blur(10px);
+            filter: blur(3px);
             transform: scale(1.1);
             z-index: 0;
             pointer-events: none;
@@ -761,6 +761,134 @@
             gap: 1rem;
         }
 
+        .browser-body img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .browser-link {
+            display: block;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            position: relative;
+            z-index: 5;
+        }
+
+
+        /* --- Floating Boxes --- */
+        .floating-box {
+            position: absolute;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 18px;
+
+            background: rgba(19, 19, 25, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 14px;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(16px);
+
+            animation: floatBox 4s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        .floating-box strong {
+            display: block;
+            font-size: 13px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .floating-box small {
+            display: block;
+            margin-top: 3px;
+            font-size: 11px;
+            color: #9999a8;
+        }
+
+        .floating-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+            font-size: 17px;
+        }
+
+        .floating-box-1 {
+            top: 12%;
+            left: -55px;
+        }
+
+        .floating-box-2 {
+            top: 48%;
+            right: -65px;
+            animation-delay: 1s;
+        }
+
+        .floating-box-3 {
+            bottom: 5%;
+            left: -35px;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatBox {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .floating-box {
+                padding: 9px 11px;
+                gap: 8px;
+            }
+
+            .floating-box strong {
+                font-size: 10px;
+            }
+
+            .floating-box small {
+                font-size: 9px;
+            }
+
+            .floating-icon {
+                width: 27px;
+                height: 27px;
+                font-size: 13px;
+            }
+
+            .floating-box-1 {
+                left: -5px;
+                top: -35px;
+            }
+
+            .floating-box-2 {
+                right: -5px;
+                top: 55%;
+            }
+
+            .floating-box-3 {
+                left: 5px;
+                bottom: -35px;
+            }
+        }
+
         .portfolio-video {
             width: 100%;
             height: auto;
@@ -842,50 +970,46 @@
         .trust-bar-track {
             display: flex;
             width: max-content;
-            animation: tickerScroll 35s linear infinite;
             align-items: center;
-            gap: 4rem;
-            padding: 0 2rem;
+            gap: 0;
+            animation: tickerScroll 30s linear infinite;
             will-change: transform;
             backface-visibility: hidden;
         }
 
-        .trust-bar-track:hover {
-            animation-play-state: paused;
-        }
 
         @keyframes tickerScroll {
-            0% {
-                transform: translateX(0);
+            from {
+                transform: translate3d(0, 0, 0);
             }
-            100% {
-                transform: translateX(-50%);
+            to {
+                transform: translate3d(-50%, 0, 0);
             }
         }
 
         .trust-bar-group {
             display: flex;
             align-items: center;
-            gap: 4rem;
+            gap: 5rem;
             flex-shrink: 0;
-            padding: 0 2rem;
+            padding: 0 2.5rem;
         }
 
         .trust-item {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.85rem;
             color: var(--text-muted);
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 500;
-            letter-spacing: 0.015em;
-            transition: var(--transition);
+            letter-spacing: 0.025em;
             white-space: nowrap;
             flex-shrink: 0;
             position: relative;
+            transition: color 0.3s ease;
         }
 
-        .trust-item:not(:last-child)::after {
+        .trust-item::after {
             content: '';
             position: absolute;
             right: -2.5rem;
@@ -904,8 +1028,15 @@
 
         .trust-item i {
             color: var(--purple-secondary);
-            font-size: 1.25rem;
-            filter: drop-shadow(0 0 6px rgba(124, 58, 237, 0.5));
+            font-size: 1.1rem;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.35));
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .trust-item:hover i {
+            transform: translateY(-2px);
+            opacity: 1;
         }
 
         /* ===== SECTION COMMON ===== */
@@ -1792,7 +1923,10 @@
             <li><a href="#contact">Contact</a></li>
         </ul>
         <a href="#contact" class="nav-cta">Get a Free Audit</a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <button class="hamburger" id="hamburger" 
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu">
             <span></span>
             <span></span>
             <span></span>
@@ -1842,22 +1976,47 @@
         </div>
 
         <!-- Floating Browser Mockup -->
-        <div class="browser-mockup">
-            <div class="browser-header">
-                <div class="browser-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+        <a href="https://exazennn.github.io/rejuvenescenceomsWebDemo/" target="_blank" class="browser-link">
+            <div class="browser-mockup">
+                <div class="browser-header">
+                    <div class="browser-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="browser-url">Best People. Best Experience ♡</div>
                 </div>
-                <div class="browser-url">exazen.com</div>
+                <div class="browser-body">
+                    <img src="sample.png" alt="Website project preview">
+                </div>
             </div>
-            <div class="browser-body">
-                <video class="portfolio-video" autoplay muted loop playsinline>
-                    <source src="v1.mp4" type="video/mp4">
-                    Your browser does not support video.
-                </video>
+
+            <div class="floating-box floating-box-1">
+                <span class="floating-icon">✦</span>
+                <div>
+                    <strong>Beyond Good Looks</strong>
+                    <small>Websites that Bring Patients</small>
+                </div>
             </div>
-        </div>
+
+            <div class="floating-box floating-box-2">
+                <span class="floating-icon">↗</span>
+                <div>
+                    <strong>100% Responsive</strong>
+                    <small>Perfect on every screen</small>
+                </div>
+            </div>
+
+            <div class="floating-box floating-box-3">
+                <span class="floating-icon">✓</span>
+                <div>
+                    <strong>Premium Quality</strong>
+                    <small>Every detail matters</small>
+                </div>
+            </div>
+
+        </a>
+
     </section>
 
     <!-- TRUST BAR TICKER -->
@@ -2073,11 +2232,11 @@
     <section class="stats-section" id="stats">
         <div class="stats-grid">
             <div class="stat-item reveal">
-                <div class="stat-number"><span class="counter" data-target="50">0</span>+</div>
+                <div class="stat-number"><span class="counter" data-target="100">0</span>+</div>
                 <div class="stat-label">Projects Completed</div>
             </div>
             <div class="stat-item reveal reveal-delay-1">
-                <div class="stat-number"><span class="counter" data-target="98">0</span>%</div>
+                <div class="stat-number"><span class="counter" data-target="97">0</span>%</div>
                 <div class="stat-label">Client Satisfaction</div>
             </div>
             <div class="stat-item reveal reveal-delay-2">
@@ -2127,7 +2286,7 @@
                 </div>
                 <div class="contact-detail">
                     <i class="fas fa-map-marker-alt"></i>
-                    <span>Seagoville, Texas</span>
+                    <span>G-11 Markaz, Islamabad, Pakistan</span>
                 </div>
                 <div class="contact-detail">
                     <i class="fas fa-envelope"></i>
@@ -2142,11 +2301,11 @@
             <!-- Google Maps Embed for Seagoville, Texas -->
             <div class="map-container reveal">
             <iframe
-                src="https://maps.google.com/maps?q=Seagoville%2C%20Texas&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=G-11%20Markaz%2C%20Islamabad%2C%20Pakistan&t=&z=15&ie=UTF8&iwloc=&output=embed"
                 allowfullscreen
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
-                title="Exazen Location - Seagoville, Texas">
+                title="Exazen Location - G-11 Markaz, Islamabad">
             </iframe>
         </div>
     </div>
@@ -2173,7 +2332,7 @@
         </div>
         <p class="footer-copyright">
             &copy; <span id="year"></span> <a href="#home">Exazen</a>. All rights reserved.
-            &nbsp;|&nbsp; Seagoville, Texas &nbsp;|&nbsp; +92 329 5612699
+            &nbsp;|&nbsp; G-11 Markaz, Islamabad &nbsp;|&nbsp; +92 329 5612699
         </p>
     </div>
 </footer>
@@ -2237,6 +2396,7 @@
 
     function toggleMobileMenu(open) {
         hamburger.classList.toggle('active', open);
+        hamburger.setAttribute('aria-expanded', open);
         mobileMenu.classList.toggle('active', open);
         mobileOverlay.classList.toggle('active', open);
         document.body.style.overflow = open ? 'hidden' : '';
@@ -2372,7 +2532,7 @@
     }, 100);
 
     console.log('🚀 Exazen — Premium Web Design Agency');
-    console.log('📍 Location: Seagoville, Texas');
+    console.log('📍 Location: G-11 Markaz, Islamabad');
     console.log('📞 Phone: +92 329 5612699');
     console.log('💜 Built with passion for exceptional web experiences');
 </script>
